@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="card mb-2">
+    <div class="flex flex-between flex-gap" style="flex-wrap: wrap;">
+      <h2 class="card-title mb-1">📅 Agenda de Citas</h2>
+      <a href="/citas/crear" class="btn btn-primary">+ Nueva Cita</a>
+    </div>
+
+    <form method="GET" class="mt-2 flex flex-gap" style="flex-wrap: wrap;">
+      <select name="estado" id="filtro-estado" class="form-control" style="width: auto;">
+        <option value="">Todos los estados</option>
+        <option value="pendiente" {{#if eq filtroEstado 'pendiente'}}selected{{/if}}>Pendientes</option>
+        <option value="completada" {{#if eq filtroEstado 'completada'}}selected{{/if}}>Completadas</option>
+        <option value="cancelada" {{#if eq filtroEstado 'cancelada'}}selected{{/if}}>Canceladas</option>
+      </select>
+      <input type="date" name="fecha" class="form-control" style="width: auto;" value="{{filtroFecha}}">
+      <button type="submit" class="btn btn-secondary">Filtrar</button>
+      {{#if or filtroEstado filtroFecha}}
+        <a href="/citas" class="btn btn-outline">Limpiar</a>
+      {{/if}}
+    </form>
+  </div>
+
+  {{#if citas.length}}
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha/Hora</th>
+              <th>Paciente</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+              <th>Médico</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each citas}}
+            <tr>
+              <td>{{formatDateTime fecha}}</td>
+              <td>{{paciente.nombre}} {{paciente.apellido}}</td>
+              <td>{{motivo}}</td>
+              <td>
+                {{#if eq estado 'pendiente'}}
+                  <span class="badge badge-warning">Pendiente</span>
+                {{else if eq estado 'completada'}}
+                  <span class="badge badge-success">Completada</span>
+                {{else}}
+                  <span class="badge badge-danger">Cancelada</span>
+                {{/if}}
+              </td>
+              <td>{{medico.nombre}} {{medico.apellido}}</td>
+              <td>
+                <a href="/citas/{{id}}/editar" class="btn btn-sm btn-primary">Editar</a>
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {{else}}
+    <div class="card text-center">
+      <p>No se encontraron citas con los filtros seleccionados.</p>
+      <a href="/citas/crear" class="btn btn-primary mt-2">Crear nueva cita</a>
+    </div>
+  {{/if}}
+</div>

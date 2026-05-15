@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="card mb-2">
+    <div class="flex flex-between flex-gap" style="flex-wrap: wrap;">
+      <h2 class="card-title mb-1">👥 Gestión de Pacientes</h2>
+      <a href="/pacientes/crear" class="btn btn-primary">+ Nuevo Paciente</a>
+    </div>
+
+    <form id="search-form" class="mt-2" method="GET" action="/pacientes">
+      <div class="flex flex-gap">
+        <input type="text" name="search" class="form-control" placeholder="Buscar por nombre, apellido o cédula..." value="{{search}}">
+        <button type="submit" class="btn btn-secondary">Buscar</button>
+        {{#if search}}
+          <a href="/pacientes" class="btn btn-outline">Limpiar</a>
+        {{/if}}
+      </div>
+    </form>
+  </div>
+
+  {{#if pacientes.length}}
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Cédula</th>
+              <th>Nombre Completo</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each pacientes}}
+            <tr>
+              <td>{{cedula}}</td>
+              <td><strong>{{nombre}} {{apellido}}</strong></td>
+              <td>{{telefono}}</td>
+              <td>{{email}}</td>
+              <td>
+                <a href="/pacientes/{{cedula}}" class="btn btn-sm btn-secondary">Ver</a>
+                <a href="/pacientes/{{cedula}}/editar" class="btn btn-sm btn-primary">Editar</a>
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {{else}}
+    <div class="card text-center">
+      <p>No se encontraron pacientes registrados.</p>
+      <a href="/pacientes/crear" class="btn btn-primary mt-2">Crear primer paciente</a>
+    </div>
+  {{/if}}
+</div>
