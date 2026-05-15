@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="card text-center">
+    <h1 class="card-title" style="color: var(--rojo-medico); font-size: 3rem;">⚠️ Error</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem;">{{message}}</p>
+    
+    {{#if error}}
+    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px; text-align: left; margin-bottom: 2rem;">
+      <code>{{error.stack}}</code>
+    </div>
+    {{/if}}
+    
+    <div class="flex flex-gap" style="justify-content: center;">
+      <a href="javascript:history.back()" class="btn btn-outline">← Volver Atrás</a>
+      <a href="/dashboard" class="btn btn-primary">🏠 Ir al Dashboard</a>
+    </div>
+  </div>
+</div>

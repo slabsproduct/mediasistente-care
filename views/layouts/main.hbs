@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{titulo}} - MediaSistente Care</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  {{#if session.token}}
+  <header class="glass-header">
+    <div class="container header-content">
+      <div class="logo">
+        <h1>🏥 MediaSistente Care</h1>
+      </div>
+      <nav class="main-nav">
+        <a href="/dashboard" class="{{#if eq pagina 'dashboard'}}active{{/if}}">Dashboard</a>
+        <a href="/pacientes" class="{{#if eq pagina 'pacientes'}}active{{/if}}">Pacientes</a>
+        <a href="/citas" class="{{#if eq pagina 'citas'}}active{{/if}}">Citas</a>
+      </nav>
+      <div class="user-menu">
+        <span class="user-info">
+          👤 {{medicoNombre}} ({{medicoRol}})
+        </span>
+        <a href="/auth/logout" class="btn btn-outline">Cerrar Sesión</a>
+      </div>
+    </div>
+  </header>
+  {{/if}}
+
+  <main class="main-content">
+    {{{body}}}
+  </main>
+
+  {{#unless session.token}}
+  <footer class="footer">
+    <p>&copy; 2024 MediaSistente Care - Sistema de Gestión Médica Neurológica</p>
+  </footer>
+  {{/unless}}
+
+  <script src="/js/main.js"></script>
+  {{#if scripts}}
+    {{#each scripts}}
+      <script src="{{this}}"></script>
+    {{/each}}
+  {{/if}}
+</body>
+</html>

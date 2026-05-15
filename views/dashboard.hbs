@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="card mb-2">
+    <h2 class="card-title">📊 Dashboard</h2>
+    <p>Bienvenido al sistema de gestión médica neurológica</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">{{totalPacientes}}</div>
+      <div class="stat-label">Pacientes Activos</div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-number">{{totalCitasPendientes}}</div>
+      <div class="stat-label">Citas Pendientes</div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-number">{{totalConsultas}}</div>
+      <div class="stat-label">Consultas Realizadas</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2 flex-gap">
+    <div class="card">
+      <h3 class="card-title">📅 Citas Próximas</h3>
+      {{#if citasProximas.length}}
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Fecha</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each citasProximas}}
+              <tr>
+                <td>{{paciente.nombre}} {{paciente.apellido}}</td>
+                <td>{{formatFecha fecha}} {{formatHora fecha}}</td>
+                <td>{{motivo}}</td>
+                <td>
+                  {{#if eq estado 'pendiente'}}
+                    <span class="badge badge-warning">Pendiente</span>
+                  {{else if eq estado 'completada'}}
+                    <span class="badge badge-success">Completada</span>
+                  {{else}}
+                    <span class="badge badge-danger">Cancelada</span>
+                  {{/if}}
+                </td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+        <a href="/citas" class="btn btn-primary mt-2">Ver todas las citas</a>
+      {{else}}
+        <p>No hay citas próximas programadas.</p>
+        <a href="/citas/crear" class="btn btn-primary mt-2">Nueva Cita</a>
+      {{/if}}
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">👥 Pacientes Recientes</h3>
+      {{#if pacientesRecientes.length}}
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each pacientesRecientes}}
+              <tr>
+                <td>{{cedula}}</td>
+                <td><a href="/pacientes/{{cedula}}">{{nombre}} {{apellido}}</a></td>
+                <td>{{telefono}}</td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+        <a href="/pacientes/crear" class="btn btn-primary mt-2">Nuevo Paciente</a>
+      {{else}}
+        <p>No hay pacientes registrados.</p>
+        <a href="/pacientes/crear" class="btn btn-primary mt-2">Crear primer paciente</a>
+      {{/if}}
+    </div>
+  </div>
+</div>

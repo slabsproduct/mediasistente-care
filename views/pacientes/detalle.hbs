@@ -1,0 +1,184 @@
+<div class="container">
+  <div class="card mb-2">
+    <div class="flex flex-between flex-gap" style="align-items: flex-start;">
+      <div class="flex flex-gap" style="align-items: center; flex-wrap: wrap;">
+        {{#if paciente.foto}}
+        <img src="{{paciente.foto}}" alt="{{paciente.nombre}}" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--azul-profundo);">
+        {{/if}}
+        <div>
+          <h2 class="card-title mb-1">{{paciente.nombre}} {{paciente.apellido}}</h2>
+          <p><strong>Cédula:</strong> {{paciente.cedula}}</p>
+          <p><strong>Teléfono:</strong> {{paciente.telefono}} | <strong>Email:</strong> {{paciente.email}}</p>
+        </div>
+      </div>
+      <div class="flex flex-gap">
+        <a href="/pacientes/{{paciente.cedula}}/editar" class="btn btn-primary">✏️ Editar</a>
+        <a href="/recetas/crear/{{paciente.id}}" class="btn btn-success">📝 Nueva Receta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs de navegación -->
+  <div class="tabs">
+    <a href="/pacientes/{{paciente.cedula}}?tab=datos" class="tab-link {{#if eq tab 'datos'}}active{{/if}}">📋 Datos</a>
+    <a href="/pacientes/{{paciente.cedula}}?tab=historial" class="tab-link {{#if eq tab 'historial'}}active{{/if}}">📚 Historial</a>
+    <a href="/pacientes/{{paciente.cedula}}?tab=documentos" class="tab-link {{#if eq tab 'documentos'}}active{{/if}}">📁 Documentos</a>
+    <a href="/pacientes/{{paciente.cedula}}?tab=citas" class="tab-link {{#if eq tab 'citas'}}active{{/if}}">📅 Citas</a>
+  </div>
+
+  <!-- Tab: Datos -->
+  {{#if eq tab 'datos'}}
+  <div class="card">
+    <h3 class="card-title">📋 Información del Paciente</h3>
+    <div class="grid grid-2 flex-gap">
+      <div>
+        <p><strong>Fecha de Nacimiento:</strong> {{formatFecha paciente.fechaNacimiento}}</p>
+        <p><strong>Sexo:</strong> {{#if eq paciente.sexo 'M'}}Masculino{{else if eq paciente.sexo 'F'}}Femenino{{else}}No especificado{{/if}}</p>
+        <p><strong>Dirección:</strong> {{paciente.direccion}}</p>
+      </div>
+      <div>
+        <p><strong>Antecedentes:</strong></p>
+        <p>{{paciente.antecedentes}}</p>
+        <p><strong>Alergias:</strong></p>
+        <p>{{paciente.alergias}}</p>
+      </div>
+    </div>
+    <div class="mt-2">
+      <p><strong>Medicamentos Actuales:</strong></p>
+      <p>{{paciente.medicamentosActuales}}</p>
+    </div>
+    <div class="mt-2">
+      <p><strong>Comentarios:</strong></p>
+      <p>{{paciente.comentarios}}</p>
+    </div>
+  </div>
+  {{/if}}
+
+  <!-- Tab: Historial -->
+  {{#if eq tab 'historial'}}
+  <div class="card">
+    <h3 class="card-title">📚 Historial Médico</h3>
+    {{#if historiales.length}}
+      {{#each historiales}}
+      <div class="card mb-2" style="background: rgba(255,255,255,0.5);">
+        <p><strong>Fecha:</strong> {{formatDateTime fechaConsulta}}</p>
+        <p><strong>Tipo de Consulta:</strong> {{tipoConsulta}}</p>
+        <p><strong>Motivo:</strong> {{motivoConsulta}}</p>
+        <p><strong>Examen Neurológico:</strong></p>
+        <p>{{examenNeurologico}}</p>
+        <p><strong>Diagnóstico:</strong> {{diagnostico}}</p>
+        <p><strong>Tratamiento:</strong> {{tratamiento}}</p>
+        <p><strong>Observaciones:</strong> {{observaciones}}</p>
+      </div>
+      {{/each}}
+    {{else}}
+      <p>No hay historial médico registrado.</p>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  <!-- Tab: Documentos -->
+  {{#if eq tab 'documentos'}}
+  <div class="card">
+    <h3 class="card-title">📁 Documentos Médicos</h3>
+    
+    <form action="/documentos/subir/{{paciente.id}}" method="POST" enctype="multipart/form-data" class="mb-2">
+      <div class="grid grid-3 flex-gap">
+        <select name="tipoDocumento" class="form-control" required>
+          <option value="">Tipo de Documento</option>
+          <option value="Laboratorio">Laboratorio</option>
+          <option value="Imagen">Imagen</option>
+          <option value="Receta">Receta</option>
+          <option value="Informe">Informe</option>
+          <option value="Certificado">Certificado</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <input type="text" name="descripcion" class="form-control" placeholder="Descripción (opcional)">
+        <input type="file" name="archivo" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+      </div>
+      <button type="submit" class="btn btn-primary mt-2">📤 Subir Documento</button>
+    </form>
+
+    {{#if documentos.length}}
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each documentos}}
+            <tr>
+              <td><span class="badge badge-info">{{tipoDocumento}}</span></td>
+              <td>{{descripcion}}</td>
+              <td>{{formatFecha fechaSubida}}</td>
+              <td>
+                <a href="/documentos/{{id}}/descargar" class="btn btn-sm btn-secondary">Descargar</a>
+                <a href="/documentos/{{id}}/ver" class="btn btn-sm btn-outline" target="_blank">Ver</a>
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <p>No hay documentos subidos.</p>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  <!-- Tab: Citas -->
+  {{#if eq tab 'citas'}}
+  <div class="card">
+    <h3 class="card-title">📅 Citas del Paciente</h3>
+    <a href="/citas/crear" class="btn btn-primary mb-2">+ Nueva Cita</a>
+    
+    {{#if citas.length}}
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+              <th>Notas</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each citas}}
+            <tr>
+              <td>{{formatDateTime fecha}}</td>
+              <td>{{motivo}}</td>
+              <td>
+                {{#if eq estado 'pendiente'}}
+                  <span class="badge badge-warning">Pendiente</span>
+                {{else if eq estado 'completada'}}
+                  <span class="badge badge-success">Completada</span>
+                {{else}}
+                  <span class="badge badge-danger">Cancelada</span>
+                {{/if}}
+              </td>
+              <td>{{notas}}</td>
+              <td>
+                <a href="/citas/{{id}}/editar" class="btn btn-sm btn-primary">Editar</a>
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <p>No hay citas registradas para este paciente.</p>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  <div class="mt-2">
+    <a href="/pacientes" class="btn btn-outline">← Volver a Pacientes</a>
+  </div>
+</div>
